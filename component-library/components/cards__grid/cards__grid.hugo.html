@@ -1,0 +1,10 @@
+{{ $card_style := .card_style }}
+{{ $columns := int .desktop_columns }}
+<div class='section-list {{ if eq $card_style "plain-text" }}section-list--no-gap{{ end }}'>
+{{ range .items }}
+  <a href="{{ .link }}" class='{{ if eq $card_style "plain-text" }}card{{ end }} {{ if eq $columns 1 }}card--full-width{{ end }}'>
+    <div class='{{ if eq $card_style "plain-text" }}title{{ else }}section-title{{ end }}'>{{ .title }}</div>
+    <div class='{{ if ne $card_style "plain-text" }}section-description{{ else }}description{{ end }}'>{{ .description }}</div>
+  </a>
+{{ end }}
+</div>

@@ -1,0 +1,6 @@
+<h{{ .Level }} id="{{ .Anchor }}" {{- with .Attributes.class }} class="{{ . }}" {{- end }}>
+  {{ .Text }}
+  <a href="#{{ .Anchor }}">
+    <img width="32" height="32" src="/icons/Link.svg" alt="Link">
+  </a>
+</h{{ .Level }}>

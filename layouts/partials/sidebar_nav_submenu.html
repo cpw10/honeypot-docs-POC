@@ -1,0 +1,42 @@
+{{ $padding := .padding}}
+{{ $permalink := .permalink }}
+
+<ul role="submenu" class="sidebar_nav_submenu" style="display: none;">
+    {{ range .sub_menu }}
+        {{ if .heading }}
+            <li>
+            <span class="menu-item sidebar-label" style="padding-left: {{ $padding }}px">
+                {{ .heading }}
+            </span>
+            </li>
+        {{ else }}
+            <li>
+                <span class="menu-item nested-link {{ if .sub_menu }}menu-item--submenu{{ end }} {{ if eq .link $permalink }}is-active is-open{{ end }}" style="padding-left: {{ $padding }}px">
+                <div class="menu-link">
+                    <a href="{{ .link }}">
+                    {{ .text }}
+                    </a>
+                </div>
+                {{ if or (strings.HasPrefix .link "mailto") (and (strings.HasPrefix .link "http") (not (strings.HasPrefix .link "/"))) }}
+                    <img
+                    class="sidebar-icon"
+                    src="/assets/svg/32e2c7ecf5c7d5cee1f095053108600bc3e709cfaa750a17c.svg"
+                    alt="external-link"
+                    />
+                {{ end }}
+                {{ if .sub_menu }}
+                    <img
+                    class="sidebar-icon"
+                    src="/assets/svg/dd5b166bb6e303f31e7aad746d2968b31c04b7e1223da8776.svg"
+                    alt="menu-caret"
+                    />
+                {{ end }}
+                </span>
+                {{ if .sub_menu }}
+                    {{ $next_padding := add $padding 20 }}
+                    {{ partial "sidebar_nav_submenu.html" (dict "sub_menu" .sub_menu "padding" $next_padding "permalink" $permalink )}}
+                {{ end }}
+            </li>
+        {{ end }}
+    {{ end }}
+</ul>

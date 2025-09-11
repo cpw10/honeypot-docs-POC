@@ -1,0 +1,44 @@
+spec:
+  structures:
+    - content_blocks
+  label: Alert
+  description: Display an alert with various state options
+  icon: help_outline
+  tags: []
+
+blueprint:
+  type: note
+  title:
+  text:
+
+preview:
+
+_inputs:
+  type:
+    options:
+      values:
+        - id: note
+          name: Note
+          icon: info
+        - id: tip
+          name: Tip
+          icon: lightbulb
+        - id: important
+          name: Important
+          icon: lightbulb
+        - id: example
+          name: Example
+          icon: list
+        - id: warning
+          name: Warning
+          icon: warning
+        - id: see
+          name: See
+          icon: visibility
+  text:
+    type: markdown
+    options:
+      bold: true
+      italic: true
+  title:
+    type: text

@@ -1,0 +1,14 @@
+spec:
+  structures:
+    - content_blocks
+  label: Cards - List
+  description: Numbered, linkable cards to information
+  icon: format_list_numbered
+  tags: []
+blueprint:
+  items:
+    - link: /
+      title: Card title
+      description: Card description
+preview:
+_inputs:

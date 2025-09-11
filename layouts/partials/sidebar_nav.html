@@ -1,0 +1,78 @@
+<nav aria-label="Honeypot documentation navigation menu">
+  <ul class="section-tree" role="menu">
+    {{ $permalink := .permalink }}
+    {{ range .sections }}
+        {{ if .line_break }}
+            <hr>
+        {{ else }}
+            <li>
+                {{ $active_section := false }}
+                {{ if eq .section_link $permalink }}{{ $active_section = true }}{{ end }}
+            <span
+                class="menu-item main-header {{ if $active_section }}is-open is-active{{ end }}"
+                style="padding-left: 20px"
+            >
+                <div class="menu-link">
+                <a href="{{ .section_link }}" {{ if or (strings.HasPrefix .section_link "mailto") (and (strings.HasPrefix .section_link "http") (not (strings.HasPrefix .section_link "/"))) }}target="_blank"{{ end }}> {{ .section_heading }} </a>
+                </div>
+                {{ if or (strings.HasPrefix .section_link "mailto") (and (strings.HasPrefix .section_link "http") (not (strings.HasPrefix .section_link "/"))) }}
+                    <img
+                    class="sidebar-icon"
+                    src="/assets/svg/32e2c7ecf5c7d5cee1f095053108600bc3e709cfaa750a17c.svg"
+                    alt="external-link"
+                    />
+                {{ end }}
+                {{ if .sub_menu }}
+                    <img
+                    class="sidebar-icon"
+                    src="/assets/svg/dd5b166bb6e303f31e7aad746d2968b31c04b7e1223da8776.svg"
+                    alt="menu-caret"
+                    />
+                {{ end }}
+            </span>
+
+            {{ if .sub_menu }}
+                {{ partial "sidebar_nav_submenu.html" (dict "sub_menu" .sub_menu "padding" 40 "permalink" $permalink )}}
+            {{ end }}
+            </li>
+        {{ end }}
+    {{ end }}
+  </ul>
+</nav>
+
+<script>
+    // TODO: make this less janky
+    // Select all top-level <li> elements inside the <nav>
+    const topLevelItems = document.querySelectorAll(".main-header");
+
+    // Iterate through each top-level <li>
+    topLevelItems.forEach((parentLi) => {
+        // Check if any child of this <li> has the class 'is-active'
+        const hasActiveChild = parentLi.parentElement.querySelector(".is-active");
+
+        // If an active child exists, add the 'is-active' class to the parent <li>
+        if (hasActiveChild) {
+            parentLi.classList.add("is-open");
+            const subuls = parentLi.parentElement.querySelectorAll(":scope > .sidebar_nav_submenu")
+            subuls.forEach((ul) => {
+                ul.style.display = "initial";
+            });
+            
+            const submenus = parentLi.parentElement.querySelectorAll(".menu-item--submenu");
+
+            submenus.forEach((menu) => {
+                // Check if any child of this <li> has the class 'is-active'
+                const hasActiveChild = menu.parentElement.querySelector(".is-active");
+        
+                // If an active child exists, add the 'is-active' class to the parent <li>
+                if (hasActiveChild) {
+                    menu.classList.add("is-open");
+                    const subuls = menu.parentElement.querySelectorAll(":scope > .sidebar_nav_submenu")
+                    subuls.forEach((ul) => {
+                        ul.style.display = "initial";
+                    });
+                }
+            });
+        }
+    });
+</script>

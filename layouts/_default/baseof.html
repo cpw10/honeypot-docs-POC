@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+{{ partial "head.html" . }}
+
+<body class="fs-unmask">
+
+<input style="display: none" class="menu-toggle-checkbox" type="checkbox" id="menu-toggle">
+
+
+
+
+
+<style>
+  #hs-eu-cookie-confirmation {
+    display: none !important;
+  }
+
+</style>
+
+{{ .Store.Set "h2s" slice }}
+
+
+<div id="header" class="fix-nav nav-docs">
+  <div id="nav">
+    <a href="https://www.honeypot.io">
+      <img class="full-logo" src="/images/honeypot-black-text-logo.png" alt="Honeypot Logo" width="167px" height="50px">
+      <img class="small-logo" src="/images/honeypot-badge.png" alt="Honeypot Logo" height="50px">
+    </a>
+    <ul>
+      <li><a href="https://www.honeypot.io/overview/">Product</a></li>
+      <li>
+        <a href="https://www.honeypot.io/why-honeypot/">Why Honeypot</a>
+      </li>
+      <li><a href="https://www.honeypot.io/learn/">Learn</a></li>
+      <li><a href="https://www.honeypot.io/pricing/">Pricing</a></li>
+    </ul>
+  </div>
+
+  <div id="signup">
+    <a href="/login/">Log in to Honeypot</a>
+    <a href="/signup/" class="btn-large btn-primary">Sign Up</a>
+  </div>
+
+  <label class="menu-toggle-icon" for="menu-toggle">
+    <img id="show-icon" src="/assets/svg/c000200649e33ec7281c4e13cc0f6fdfde37e1d8668c82691.svg" alt="show">
+    <img id="hide-icon" src="/assets/svg/362a74c806ff3da4719966c20b5382f837177d1cc3f7e0939.svg" alt="hide">
+  </label>
+</div>
+
+
+
+<div class="DocSearch DocSearch-Container" style="display: none;">
+  <div class="DocSearch-Modal">
+    <div id="search"></div>
+  </div>
+  </div>
+
+
+<div class="docs-outer-container">
+  <div id="sidebar" class="sidebar">
+    <div class="header" aria-label="Honeypot documentation main menu">
+      <a href="/" style="color:black;"><h3>Honeypot.io Documentation</h3></a>
+      <div id="docsearch"><button type="button" aria-label="Search (Command+K)" class="DocSearch DocSearch-Button"><span class="DocSearch-Button-Container"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="DocSearch-Search-Icon"><path d="M14.386 14.386l4.0877 4.0877-4.0877-4.0877c-2.9418 2.9419-7.7115 2.9419-10.6533 0-2.9419-2.9418-2.9419-7.7115 0-10.6533 2.9418-2.9419 7.7115-2.9419 10.6533 0 2.9419 2.9418 2.9419 7.7115 0 10.6533z" stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">Search</span></span><span class="DocSearch-Button-Keys"><kbd class="DocSearch-Button-Key">⌘</kbd><kbd class="DocSearch-Button-Key">K</kbd></span></button></div>
+    </div>
+  
+    {{ partial "sidebar_nav.html" (dict "sections" site.Data.sidebar.sections "permalink" .RelPermalink) }}
+  </div>
+
+
+  <div id="docs-inner-container" class="docs-inner-container">
+
+
+    {{ block "main" . }} {{ end }}
+    {{ if and .Content (not .Params.breadcrumbs)}}{{ .Content | safeHTML }}{{ end }}
+
+
+    <div class="table-of-contents">
+      <div class="toc-box">
+        <div id="toc-header">
+          <strong>On this page:</strong>
+          <button id="hide-icon-toc-button">
+            <img id="hide-icon-toc-img" src="/assets/svg/362a74c806ff3da4719966c20b5382f837177d1cc3f7e0939.svg" alt="hide table of contents">
+          </button>
+        </div>
+        <nav id="TableOfContents">
+          {{ with .Store.Get "h2s" }}
+            <ul>
+              {{ range . }}
+              <li><a href='#{{ replace (. | lower) " " "-" }}'>{{ . }}</a></li>
+              {{ end }}
+            </ul>
+          {{ end }}
+        </nav>
+      </div>
+      <div class="feedback-toc">
+
+        <div id="feedbackBox" class="feedbackBox">
+          <form name="feedbackForm-toc" method="POST" action="https://formspree.io/f/xjvlyqnw" style="outline: none;" id="feedbackForm-toc">
+            <div class="questionBox">
+              <p class="question-toc">Did you find what you were looking for?</p>
+              <span class="answerSpan">
+                <input type="hidden" id="feedbackHelpful-toc" name="feedbackHelpful">
+                <input type="hidden" id="pageURL-toc" name="pageURL">
+
+                <button id="yes-toc" name="yes" class="button-toc">
+                  <span class="answerIcon">
+                    <img id="smiley-toc" src="/assets/svg/7d4180f8306b7ff936f4b38ec6698a3296574e5bd46908f12.svg" alt="smiling face"><span class="answer yes">Yes</span>
+                  </span>
+                </button>
+                <button id="no-toc" name="no" class="button-toc">
+                  <span class="answerIcon">
+                    <img id="frowny-toc" src="/assets/svg/8a0842e968df318809e6880f0ea20fa596150b30a111d366a.svg" alt="frowning face"><span class="answer">No</span>
+                  </span>
+                </button>
+              </span>
+            </div>
+            <div id="textFeedback-toc" class="textBox hidden">
+              <textarea rows="4" name="feedback" placeholder="How can we help you?" class="textBox" id="textBox-toc"></textarea>
+              <hr style="margin-top: 10px; margin-bottom: 8px">
+              <label id="label-toc" class="label">If you have questions, join our <a href="/troubleshoot/community/#join-pollinators-community-slack">Pollinators Community Slack</a>! <br>
+                Pro/Enterprise users can <a href="https://support.honeypot.io/">visit Honeypot Support</a> or email <a href="mailto:support@honeypot.io">support@honeypot.io</a>.</label>
+              <div id="submitSpan-toc" class="submitSpan">
+                <div id="errMsg-toc" class="errMsg"></div>
+                <button type="submit" class="submitButton" id="submitButton-toc">Submit</button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  // Open the modal - TODO: will need to be done better
+  const buttons = document.querySelectorAll(".DocSearch.DocSearch-Button");
+  const container = document.querySelector(".DocSearch-Container");
+  const modal = document.querySelector(".DocSearch-Modal");
+
+  // Loop through each button and add the event listener
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      container.style.display = "block";
+    });
+  });
+
+  // Add a click event listener to the container
+  container.addEventListener("click", (event) => {
+    // Check if the clicked element is outside the modal
+    if (!modal.contains(event.target)) {
+      container.style.display = "none"
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" || event.key === "Esc") {
+      container.style.display = "none"
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    // Check if the Command key is pressed (metaKey) and the 'k' key is pressed
+    if (event.metaKey && event.key.toLowerCase() === "k") {
+      container.style.display = "block"
+    }
+  });
+</script>
+
+
+<script type="text/javascript">
+  
+  (function () {
+    function getListener(navLinks, navContents) {
+      return function (e) {
+        e.preventDefault();
+        for (var i = 0; i < navLinks.length; i++) {
+          if (navLinks[i] === this) {
+            navContents[i].className = "active";
+            navLinks[i].className = "active";
+          } else {
+            navContents[i].className = "hidden";
+            navLinks[i].className = "hidden";
+          }
+        }
+      };
+    }
+
+    var navs = document.getElementsByClassName("code-toggle-nav");
+    for (var i = 0; i < navs.length; i++) {
+      var navId = navs[i].id.replace("-nav", "");
+      var navLinks = navs[i].getElementsByTagName("a");
+      var contents = document.getElementById(
+        navs[i].id.replace("-nav", "-content")
+      ).children;
+      var listener = getListener(navLinks, contents);
+      for (var j = 0; j < navLinks.length; j++) {
+        navLinks[j].addEventListener("click", listener);
+      }
+    }
+  })();
+
+
+  
+  (function () {
+     activateTooltips()
+   })();
+
+
+  
+  (function () {
+    function getListener(text) {
+      return function (e) {
+        e.preventDefault();
+
+        this.innerHTML = "Copied!";
+        this.classList.add("copybuttonActivated");
+
+        setTimeout(() => {
+          this.classList.remove("copybuttonActivated");
+          this.innerHTML = "Copy";
+        }, 2000)
+
+
+        navigator.clipboard.writeText(text);
+      }
+    }
+
+    var codeblocks = document.getElementsByClassName("highlight");
+    for (var i = 0; i < codeblocks.length; i++) {
+      const codeblock = codeblocks[i];
+      const text = codeblock.textContent;
+      
+      const copyButton = document.createElement("div");
+      copyButton.classList.add("copybutton");
+      
+      copyButton.appendChild(document.createTextNode("Copy"));
+      
+      const firstChild = codeblock.childNodes[0];
+      codeblock.insertBefore(copyButton, firstChild);
+      
+      copyButton.addEventListener("click", getListener(text));
+    }
+  })();
+</script>
+
+
+<script type="text/javascript">
+
+  function drawHexagons() {
+    console.log("draw hexagons")
+    
+    const hexSideLength = 24;
+
+    var hexagons = document.getElementsByClassName("hex");
+
+    for (var i = hexagons.length - 1; i >= 0; --i) {
+      var parentForHex = hexagons[i].parentElement;
+      const hexIdNumber = i + 1;
+      hexagons[i].remove();
+
+      var newHexCanvas = document.createElement("canvas");
+      const canvasWidth = 160;
+      const canvasHeight = 80;
+
+      newHexCanvas.id = "hex-" + hexIdNumber;
+      newHexCanvas.style.height = canvasHeight + "px";
+      newHexCanvas.style.width = canvasWidth + "px";
+      newHexCanvas.setAttribute("class","hexCanvas");
+
+      
+      const scale = (window.devicePixelRatio == 1 ? 2 : window.devicePixelRatio);
+
+      const canvasContext = newHexCanvas.getContext('2d');
+
+      canvasContext.scale(scale, scale);
+
+      const startXPosition = (canvasWidth - hexSideLength / 2) / scale;
+      const startYPosition = (canvasHeight - hexSideLength / 2) / scale;
+      drawHexagon(canvasContext, startXPosition, startYPosition, hexSideLength, hexIdNumber);
+      parentForHex.prepend(newHexCanvas);
+    }
+  }
+
+  function drawHexagon(ctx, x, y, hexSideLength, label) {
+    const sides = 6;
+    const radianLength = 2 * Math.PI / sides;
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#DEE3EC";
+    for (var index = 0; index < sides; index++) {
+      ctx.lineTo(x + hexSideLength * Math.cos(radianLength * index), y + hexSideLength * Math.sin(radianLength * index));
+    }
+    ctx.fillStyle = "#FFF";
+    ctx.fill();
+    ctx.fillStyle = "#0077CC";
+    ctx.font = "normal 18px sans-serif";
+    ctx.fillText(label, x - 5,y + 5);
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  drawHexagons();
+
+</script>
+
+
+<script type="text/javascript">
+  (function () {
+    const dlRegex = /.*\.(deb|rpm|zip|gz|tgz|tar|pdf|docx*|pptx*|xlsx*|rar*)(\?.*)?$/;
+    let filter = Array.prototype.filter;
+    const callback = function (url, e) {
+      if (e.metaKey || e.ctrlKey) {
+        window.open(url, '_blank');
+      } else {
+        document.location = url;
+      }
+    };
+    let track = function (category, action) {
+      return function (e) {
+        e.preventDefault();
+
+        let cur = e.target;
+        while (cur && cur.tagName.toLowerCase() !== 'a') {
+          cur = cur.parentNode;
+        }
+        if (cur) {
+          
+          gtag('event', action, {
+            'event_category': category,
+            'event_label': cur.href,
+            'transport_type': 'beacon',
+            'event_callback': function() {
+              callback(cur.href, e);
+              }
+          });
+        }
+        }
+      }
+    };
+
+    let dls = filter.call(document.querySelectorAll('a'), function (a) {
+      return a.href.match(dlRegex);
+    });
+    let trackDownload = track('download', 'click');
+    for (let a of dls) {
+      a.addEventListener('click', trackDownload);
+    }
+
+    let mailtos = document.querySelectorAll('a[href^="mailto"]');
+    let trackMailto = track('email', 'send');
+    for (let a of mailtos) {
+      a.addEventListener('click', trackMailto);
+    }
+
+    let outbounds = filter.call(document.querySelectorAll('a[href^="http"]'), function (a) {
+      if (!a.href.match(dlRegex)) {
+        if (a.href.indexOf('honeypot.io') === -1) { return a.href; }
+      }
+    });
+    let trackOutbounds = track('outbound', 'click');
+    for (let a of outbounds) {
+      a.addEventListener('click', trackOutbounds);
+    }
+  })();
+
+  window.runTagManager = function () {
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KHVHRQD')
+  };
+
+  
+  if (window.Cookies.get("hcCookies")) {
+    window.runTagManager();
+  }
+</script>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GB1G2KSLD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6GB1G2KSLD');
+</script>
+
+
+
+
+<script type="text/javascript">
+  (function (e, t) {
+    var n = e.amplitude || { _q: [], _iq: {} }; var r = t.createElement("script")
+      ; r.type = "text/javascript"
+      ; r.integrity = "sha384-cukXwabQy+j/QA1+RqiXSzxhgQg5Rrn3zVszlwH3pWj/bXJxlA8Ge7NhcD6vP2Ik"
+      ; r.crossOrigin = "anonymous"; r.async = true
+      ; r.src = "https://cdn.amplitude.com/libs/amplitude-7.1.0-min.gz.js"
+      ; r.onload = function () {
+        if (!e.amplitude.runQueuedFunctions) {
+          console.log("[Amplitude] Error: could not load SDK")
+        }
+      }
+      ; var i = t.getElementsByTagName("script")[0]; i.parentNode.insertBefore(r, i)
+      ; function s(e, t) {
+        e.prototype[t] = function () {
+          this._q.push([t].concat(Array.prototype.slice.call(arguments, 0))); return this
+        }
+      }
+    var o = function () { this._q = []; return this }
+      ; var a = ["add", "append", "clearAll", "prepend", "set", "setOnce", "unset"]
+      ; for (var c = 0; c < a.length; c++) { s(o, a[c]) } n.Identify = o; var u = function () {
+        this._q = []
+          ; return this
+      }
+      ; var l = ["setProductId", "setQuantity", "setPrice", "setRevenueType", "setEventProperties"]
+      ; for (var p = 0; p < l.length; p++) { s(u, l[p]) } n.Revenue = u
+      ; var d = ["init", "logEvent", "logRevenue", "setUserId", "setUserProperties", "setOptOut", "setVersionName", "setDomain", "setDeviceId", "enableTracking", "setGlobalUserProperties", "identify", "clearUserProperties", "setGroup", "logRevenueV2", "regenerateDeviceId", "groupIdentify", "onInit", "logEventWithTimestamp", "logEventWithGroups", "setSessionId", "resetSessionId"]
+      ; function v(e) {
+        function t(t) {
+          e[t] = function () {
+            e._q.push([t].concat(Array.prototype.slice.call(arguments, 0)))
+          }
+        }
+        for (var n = 0; n < d.length; n++) { t(d[n]) }
+      } v(n); n.getInstance = function (e) {
+        e = (!e || e.length === 0 ? "$default_instance" : e).toLowerCase()
+          ; if (!n._iq.hasOwnProperty(e)) { n._iq[e] = { _q: [] }; v(n._iq[e]) } return n._iq[e]
+      }
+      ; e.amplitude = n
+  })(window, document);
+
+  amplitude.getInstance().init("3b49e4f1b31c8cc751801eb555172ee7");
+  amplitude.getInstance().logEvent("view docs page", {
+    title: document.title,
+    path: window.location.pathname
+  });
+</script>
+
+
+
+<script>
+window['_fs_host'] = 'fullstory.com';
+window['_fs_script'] = 'edge.fullstory.com/s/fs.js';
+window['_fs_org'] = 'o-1DWGP4-na1';
+window['_fs_namespace'] = 'FS';
+(function(m,n,e,t,l,o,g,y){
+    if (e in m) {if(m.console && m.console.log) { m.console.log('FullStory namespace conflict. Please set window["_fs_namespace"].');} return;}
+    g=m[e]=function(a,b,s){g.q?g.q.push([a,b,s]):g._api(a,b,s);};g.q=[];
+    o=n.createElement(t);o.async=1;o.crossOrigin='anonymous';o.src='https://'+_fs_script;
+    y=n.getElementsByTagName(t)[0];y.parentNode.insertBefore(o,y);
+    g.identify=function(i,v,s){g(l,{uid:i},s);if(v)g(l,v,s)};g.setUserVars=function(v,s){g(l,v,s)};g.event=function(i,v,s){g('event',{n:i,p:v},s)};
+    g.anonymize=function(){g.identify(!!0)};
+    g.shutdown=function(){g("rec",!1)};g.restart=function(){g("rec",!0)};
+    g.log = function(a,b){g("log",[a,b])};
+    g.consent=function(a){g("consent",!arguments.length||a)};
+    g.identifyAccount=function(i,v){o='account';v=v||{};v.acctId=i;g(o,v)};
+    g.clearUserCookie=function(){};
+    g.setVars=function(n, p){g('setVars',[n,p]);};
+    g._w={};y='XMLHttpRequest';g._w[y]=m[y];y='fetch';g._w[y]=m[y];
+    if(m[y])m[y]=function(){return g._w[y].apply(this,arguments)};
+    g._v="1.3.0";
+})(window,document,window['_fs_namespace'],'script','user');
+</script>
+
+</body>
+
+</html>

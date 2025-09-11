@@ -1,0 +1,4 @@
+# Install and run generate
+npx "@bookshop/generate"
+
+npx -y pagefind --site public

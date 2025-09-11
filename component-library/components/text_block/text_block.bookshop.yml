@@ -1,0 +1,17 @@
+spec:
+  structures:
+    - content_blocks
+  label: Text
+  description: Display markdown
+  icon: article
+  tags: []
+blueprint:
+  text:
+preview:
+_inputs:
+  text:
+    type: markdown
+    options:
+      bold: true
+      italic: true
+      snippet: true

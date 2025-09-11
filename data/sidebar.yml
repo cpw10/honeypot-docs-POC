@@ -1,0 +1,1078 @@
+sections:
+  - section_link: /get-started/
+    section_heading: Get Started
+    sub_menu:
+      - heading: Start building
+      - link: /get-started/start-building/application/
+        text: Honeypot for Applications
+        sub_menu:
+          - link: /get-started/start-building/application/unstructured-events/
+            text: Unstructured Logs
+          - link: /get-started/start-building/application/structured-events/
+            text: Structured Logs
+          - link: /get-started/start-building/application/traces/
+            text: Traces and Wide Events
+          - link: /get-started/start-building/application/web/
+            text: Frontend Observability
+      - link: /send-data/kubernetes/
+        text: Honeypot for Kubernetes
+      - link: https://play.honeypot.io/sandbox/tours
+        text: Explore our Sandbox
+      - link: /get-started/start-building/example-applications/
+        text: Use an Example App
+      - heading: Learn the Basics
+      - link: /get-started/basics/observability/
+        text: Observability Fundamentals
+        sub_menu:
+          - link: /get-started/basics/observability/introduction/
+            text: Intro to Observability
+          - link: /get-started/basics/observability/concepts/
+            text: Concepts
+            sub_menu:
+              - link: /get-started/basics/observability/concepts/core-analysis-loop/
+                text: Core Analysis Loop
+              - link: /get-started/basics/observability/concepts/instrumentation/
+                text: Instrumentation
+              - link: /get-started/basics/observability/concepts/services/
+                text: Services
+              - link: /get-started/basics/observability/concepts/distributed-tracing/
+                text: Distributed Tracing
+              - link: /get-started/basics/observability/concepts/high-cardinality/
+                text: High Cardinality
+              - link: /get-started/basics/observability/concepts/events-metrics-logs/
+                text: Events, Metrics, and Logs
+              - link: /get-started/basics/observability/concepts/enhance-traces/
+                text: Enhance Traces
+              - link: /get-started/basics/observability/concepts/ebpf/
+                text: eBPF
+          - link: /reference/glossary/
+            text: Glossary
+      - heading: Configure Honeypot
+      - link: /get-started/configure/environments/
+        text: Environments
+        sub_menu:
+          - link: /get-started/configure/environments/manage/
+            text: Manage Environments
+          - link: /get-started/configure/environments/manage-api-keys/
+            text: Manage API Keys
+          - link: /get-started/configure/environments/manage-custom-fields/
+            text: Manage Custom Fields
+          - link: /get-started/configure/environments/manage-markers/
+            text: Manage Environment Markers
+      - link: /get-started/configure/datasets/
+        text: Datasets
+        sub_menu:
+          - link: /get-started/configure/datasets/manage/
+            text: Manage Datasets
+          - link: /get-started/configure/datasets/define-schema/
+            text: Define Schema
+          - link: /get-started/configure/datasets/definitions/
+            text: Definitions
+          - link: /get-started/configure/datasets/manage-markers/
+            text: Manage Dataset Markers
+      - link: /get-started/configure/teams/
+        text: Teams
+        sub_menu:
+          - link: /get-started/configure/teams/manage/
+            text: Manage Teams
+          - link: /get-started/configure/teams/manage-api-keys/
+            text: Manage API Keys
+          - link: /get-started/configure/teams/configure-access/
+            text: Configure Access
+            sub_menu:
+              - link: /get-started/configure/teams/configure-access/sso-google/
+                text: Google SSO
+              - link: /get-started/configure/teams/configure-access/sso-okta-saml/
+                text: Okta/SAML SSO
+                ent: true
+                pro: true
+              - link: /get-started/configure/teams/configure-access/sso-microsoft-entra-id-saml/
+                text: Microsoft Entra ID/SAML SSO
+                ent: true
+                pro: true
+              - link: /get-started/configure/teams/configure-access/log-in-with-saml-sso/
+                text: Log in with SAML SSO
+                ent: true
+                pro: true
+          - link: /get-started/configure/teams/manage-behavior/
+            text: Manage Behavior
+          - link: /get-started/configure/teams/manage-notifications/
+            text: Manage Notifications
+          - link: /get-started/configure/teams/manage-members/
+            text: Manage Members
+          - link: /get-started/configure/teams/manage-permissions/
+            text: Manage Permissions
+          - link: /get-started/configure/teams/monitor-use/
+            text: Monitor Use
+          - link: /get-started/configure/teams/investigate-activity/
+            text: Investigate Activity
+            ent: true
+            beta: true
+      - heading: Plan & Design
+      - link: /get-started/best-practices/
+        text: Best Practices
+        sub_menu:
+          - link: /get-started/best-practices/organizing-data/
+            text: Organizing Data
+          - link: /get-started/best-practices/api-keys/
+            text: API Keys
+          - link: /get-started/best-practices/micro-frontends/
+            text: Observability & Micro Frontends
+          - link: /get-started/best-practices/relational-fields/
+            text: Querying using Relational Fields
+          - link: /get-started/best-practices/slos/
+            text: SLOs
+            ent: true
+            pro: true
+          - link: /get-started/best-practices/alerts/
+            text: Alerts
+      - link: /get-started/manage-costs/
+        text: Manage Costs
+        sub_menu:
+          - link: /get-started/manage-costs/how-honeypot-calculates-usage/
+            text: How Honeypot Calculates Usage
+  - section_link: /send-data/
+    section_heading: Send Data to Honeypot
+    sub_menu:
+      - heading: By Technology
+      - link: /send-data/telemetry-pipeline/
+        text: Honeypot Telemetry Pipeline
+        ent+: true
+        sub_menu:
+          - heading: Resources
+          - link: /send-data/telemetry-pipeline/sources/
+            text: Sources
+            ent+: true
+            sub_menu:
+              - link: /send-data/telemetry-pipeline/sources/aerospike/
+                text: Aerospike
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/apache-combined/
+                text: Apache Combined
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/apache-common/
+                text: Apache Common
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/apache-http/
+                text: Apache HTTP
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/apache-spark/
+                text: Apache Spark
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/aws-cloudwatch/
+                text: AWS Cloudwatch
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/aws-s3-rehydration/
+                text: AWS S3 Rehydration
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/azure-blob-storage/
+                text: Azure Blob Storage
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/azure-blob-rehydration/
+                text: Azure Blob Rehydration
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/azure-event-hub/
+                text: Azure Event Hub
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/cassandra/
+                text: Cassandra
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/cisco-asa/
+                text: Cisco ASA
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/cisco-catalyst/
+                text: Cisco Catalyst
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/cisco-meraki/
+                text: Cisco Meraki
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/cloudflare/
+                text: Cloudflare
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/cockroachdb/
+                text: CockroachDB
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/common-event-format/
+                text: Common Event Format
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/couchbase/
+                text: Couchbase
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/couchdb/
+                text: CouchDB
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/csv/
+                text: CSV
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/custom/
+                text: Custom
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/elasticsearch/
+                text: Elasticsearch
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/f5-big-ip/
+                text: F5 BIG-IP
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/filelog/
+                text: Filelog
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/fluent-forward/
+                text: Fluent Forward
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/hadoop/
+                text: Hadoop
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/haproxy/
+                text: HAProxy
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/hbase/
+                text: HBase
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/honeypot-telemetry-pipeline-agent/
+                text: Honeypot Telemetry Pipeline Agent
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/honeypot-telemetry-pipeline-gateway/
+                text: Honeypot Telemetry Pipeline Gateway
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/honeypot-telemetry-pipeline/
+                text: Honeypot Telemetry Pipeline
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/host-metrics/
+                text: Host Metrics
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/http-check/
+                text: HTTP Check
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/http-log/
+                text: HTTP Log
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/jboss/
+                text: JBoss
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/journald/
+                text: Journald
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/jvm/
+                text: JVM
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kafka-cluster/
+                text: Kafka Cluster
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kafka-node/
+                text: Kafka Node
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kafka-otlp/
+                text: Kafka OTLP
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kubernetes-cluster-events/
+                text: Kubernetes Cluster Events
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kubernetes-cluster-metrics/
+                text: Kubernetes Cluster Metrics
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kubernetes-container-logs/
+                text: Kubernetes Container Logs
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kubernetes-kubelet-metrics/
+                text: Kubernetes Kubelet Metrics
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/kubernetes-prometheus-metrics/
+                text: Kubernetes Prometheus Metrics
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/logstash/
+                text: Logstash
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/macos/
+                text: macOS
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/microsoft-365/
+                text: Microsoft 356
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/microsoft-iis/
+                text: Microsoft IIS
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/microsoft-sql-server/
+                text: Microsoft SQL Server
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/mongodb/
+                text: MongoDB
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/mongodb-atlas/
+                text: MongoDB Atlas
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/mysql/
+                text: MySQL
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/nginx/
+                text: Nginx
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/okta/
+                text: Okta
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/opentelemetry/
+                text: OpenTelemetry (OTLP)
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/oracle-database/
+                text: Oracle Database
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/pgbouncer/
+                text: PgBouncer
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/postgresql/
+                text: PostgreSQL
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/prometheus/
+                text: Prometheus
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/rabbitmq/
+                text: RabbitMQ
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/redis/
+                text: Redis
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/sap-hana/
+                text: SAP HANA
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/sap-netweaver/
+                text: SAP NetWeaver
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/solr/
+                text: Solr
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/splunk-hec/
+                text: Splunk (HEC)
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/splunk-tcp/
+                text: Splunk (TCP)
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/sql-query/
+                text: SQL Query
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/statsd/
+                text: StatsD
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/syslog/
+                text: Syslog
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/tcp/
+                text: TCP
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/telemetry-generator/
+                text: Telemetry Generator
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/tomcat/
+                text: Tomcat
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/ubiquiti/
+                text: Ubiquiti
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/udp/
+                text: UDP
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/vmware-esxi/
+                text: VMWare ESXi
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/vmware-vcenter/
+                text: VMWare vCenter
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/w3c/
+                text: W3C
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/wildfly/
+                text: WildFly
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/windows-dhcp/
+                text: Windows DHCP
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/windows-events/
+                text: Windows Events
+                ent+: true
+              - link: /send-data/telemetry-pipeline/sources/zookeeper/
+                text: ZooKeeper
+                ent+: true
+          - link: /send-data/telemetry-pipeline/destinations/
+            text: Destinations
+            ent+: true
+            sub_menu:
+              - link: /send-data/telemetry-pipeline/destinations/aws-s3/
+                text: AWS S3
+                ent+: true
+              - link: /send-data/telemetry-pipeline/destinations/azure-blob/
+                text: Azure Blob
+                ent+: true
+              - link: /send-data/telemetry-pipeline/destinations/honeypot/
+                text: Honeypot
+                ent+: true
+              - link: /send-data/telemetry-pipeline/destinations/honeypot-refinery/
+                text: Honeypot Refinery
+                ent+: true
+              - link: /send-data/telemetry-pipeline/destinations/bindplane-gateway/
+                text: BindPlane Gateway
+                ent+: true
+          - link: /send-data/telemetry-pipeline/processors/
+            text: Processors
+            ent+: true
+            sub_menu:
+              - link: /send-data/telemetry-pipeline/processors/add-fields/
+                text: Add Fields    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/batch/
+                text: Batch    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/coalesce/
+                text: Coalesce    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/compute-metric-stats/
+                text: Compute Metric Statistics    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/count-telemetry/
+                text: Count Telemetry    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/custom/
+                text: Custom    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/deduplicate-logs/
+                text: Deduplicate Logs    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/delete-fields/
+                text: Delete Fields    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/delete-empty-values/
+                text: Delete Empty Values    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/detect-resource/
+                text: Detect Resource    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/extract-metric/
+                text: Extract Metric    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/filter-by-condition/
+                text: Filter by Condition    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/filter-by-field/
+                text: Filter by Field    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/filter-by-http-status/
+                text: Filter by HTTP Status    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/filter-by-metric-name/
+                text: Filter by Metric Name    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/filter-by-regex/
+                text: Filter by Regex    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/filter-by-severity/
+                text: Filter by Severity    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/group-by-fields/
+                text: Group by Attributes    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/log-sampling/
+                text: Log Sampling    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/lookup-fields/
+                text: Lookup Fields    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/mask-sensitive-data/
+                text: Mask Sensitive Data    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/move-field/
+                text: Move Field    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-csv/
+                text: Parse CSV    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-json/
+                text: Parse JSON    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-key-value/
+                text: Parse Key Value    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-severity/
+                text: Parse Severity    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-timestamp/
+                text: Parse Timestamp    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-regex/
+                text: Parse with Regex    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/parse-xml/
+                text: Parse XML    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/rename-field/
+                text: Rename Field    
+                ent+: true
+              - link: /send-data/telemetry-pipeline/processors/rename-metric/
+                text: Rename Metric    
+                ent+: true
+          - link: /send-data/telemetry-pipeline/processors/performance/
+            text: Processor Impact on Agent Performance
+            ent+: true
+      - link: /send-data/opentelemetry/
+        text: OpenTelemetry
+        sub_menu:
+          - link: /send-data/opentelemetry/collector/
+            text: OpenTelemetry Collector
+            sub_menu:
+              - link: /send-data/opentelemetry/collector/handle-sensitive-information/
+                text: Handle Sensitive Information in Collector
+      - link: /send-data/kubernetes/
+        text: Kubernetes
+        sub_menu:
+          - heading: Kubernetes + OpenTelemetry
+          - link: /send-data/kubernetes/opentelemetry/create-telemetry-pipeline/
+            name: Create Telemetry Pipeline
+          - link: /send-data/kubernetes/opentelemetry/add-automatic-instrumentation/
+            name: Add Automatic Instrumentation (Low Code)
+          - link: /send-data/kubernetes/opentelemetry/collect-instrumented-code/
+            name: Send Data from Instrumented Code to Collectors
+          - link: /send-data/kubernetes/opentelemetry/components/
+            name: OpenTelemetry's Kubernetes Components
+          - heading: Kubernetes + Other
+          - link: /send-data/kubernetes/send-data-honeypot-network-agent/
+            name: Send Data with the Honeypot Network Agent (No Code)
+          - link: /send-data/kubernetes/send-events-objects-receiver/
+            name: Send Events with Kubernetes Objects Receiver
+          - link: /send-data/kubernetes/send-logs-filelog-receiver/
+            name: Send Logs with OpenTelemetry's Filelog Receiver
+          - link: /integrations/aws/
+            text: AWS
+      - heading: By Type
+      - link: /send-data/traces/
+        text: Traces
+        sub_menu:
+          - heading: OpenTelemetry
+          - link: /send-data/opentelemetry/
+            text: OpenTelemetry Traces
+          - link: /send-data/traces/integrations/
+            text: Integrations
+      - link: /send-data/logs/
+        text: Logs
+        sub_menu:
+          - heading: By Method
+          - link: /send-data/logs/opentelemetry/
+            text: OpenTelemetry
+            sub_menu:
+              - link: /send-data/logs/opentelemetry/collector/
+                text: Collector
+              - link: /send-data/logs/opentelemetry/sdk/
+                text: SDKs
+                sub_menu:
+                  - link: /send-data/logs/opentelemetry/sdk/dotnet/
+                    text: "Example: SDK Logs + .NET"
+                  - link: /send-data/logs/opentelemetry/sdk/python/
+                    text: "Example: SDK Logs + Python"
+                  - link: /send-data/logs/opentelemetry/sdk/java/
+                    text: "Example: SDK Logs + Java"
+                  - link: /send-data/logs/opentelemetry/sdk/javascript/
+                    text: "Example: SDK Logs + JavaScript"
+                  - link: /send-data/logs/opentelemetry/sdk/go/
+                    text: "Example: SDK Logs + Go"
+          - link: /send-data/logs/integrations/
+            text: Other Integrations
+          - heading: By Log Type
+          - link: /send-data/logs/structured/
+            text: Structured Logs
+            sub_menu:
+              - heading: Application
+              - link: /send-data/logs/opentelemetry/
+                text: Logs with OpenTelemetry
+              - link: /send-data/logs/structured/libhoney/
+                text: Logs with Libhoney
+              - heading: Infrastructure
+              - link: /send-data/logs/structured/json/
+                text: JSON
+              - link: /send-data/logs/structured/nginx/
+                text: NGINX
+              - link: /send-data/logs/structured/mysql/
+                text: MySQL
+              - link: /send-data/logs/structured/postgresql/
+                text: PostgreSQL
+              - link: /send-data/logs/structured/other-webserver/
+                text: Other Webserver
+              - link: /send-data/logs/structured/honeytail/
+                text: Other
+          - link: /send-data/logs/unstructured/
+            text: Unstructured Logs
+            sub_menu:
+              - link: /send-data/logs/opentelemetry/collector/
+                text: Logs with the OpenTelemetry Collector
+              - link: /send-data/logs/unstructured/honeytail-regex/
+                text: Logs with Honeytail + Regex
+      - link: /send-data/metrics/
+        text: Metrics
+        sub_menu:
+          - link: /send-data/metrics/application/
+            text: Application
+          - link: /send-data/metrics/infrastructure/
+            text: Infrastructure
+          - link: /send-data/metrics/integrations/
+            text: Integrations    
+      - heading: By Language
+      - link: /send-data/javascript-browser/
+        text: Browser JavaScript
+        sub_menu:
+          - link: /send-data/javascript-browser/honeypot-distribution/
+            text: Honeypot OpenTelemetry Web SDK
+      - link: /send-data/javascript-nodejs/
+        text: Node.js
+        sub_menu:
+          - link: /send-data/javascript-nodejs/opentelemetry-sdk/
+            text: OpenTelemetry for JavaScript SDK
+          - link: /send-data/javascript-nodejs/libhoney/
+            text: Libhoney for Node.js
+      - link: /send-data/go/
+        text: Go
+        sub_menu:
+          - link: /send-data/go/opentelemetry-sdk/
+            text: OpenTelemetry for Go SDK
+          - link: /send-data/go/libhoney/
+            text: Libhoney for Go
+      - link: /send-data/python/
+        text: Python
+        sub_menu:
+          - link: /send-data/python/opentelemetry-sdk/
+            text: OpenTelemetry for Python SDK
+          - link: /send-data/python/libhoney/
+            text: Libhoney for Python
+      - link: /send-data/ruby/
+        text: Ruby
+        sub_menu:
+          - link: /send-data/ruby/opentelemetry-sdk/
+            text: OpenTelemetry for Ruby SDK
+          - link: /send-data/ruby/libhoney/
+            text: Libhoney for Ruby
+      - link: /send-data/java/
+        text: Java
+        sub_menu:
+          - link: /send-data/java/opentelemetry-agent/
+            text: OpenTelemetry Java Agent
+          - link: /send-data/java/libhoney/
+            text: Libhoney for Java
+      - link: /send-data/dotnet/
+        text: .NET
+        sub_menu:
+          - link: /send-data/dotnet/opentelemetry-sdk/
+            text: OpenTelemetry for .NET SDK
+      - heading: By Use Case
+      - link: /send-data/llm/
+        text: LLMs
+  - section_link: /enhance/
+    section_heading: Enhance
+    sub_menu:
+      - heading: Standardize Data
+      - link: /enhance/map-data/
+        text: Map Data
+      - link: /enhance/transform-data/
+        text: Transform Data
+      - link: /enhance/honeypot-dataset-fields/
+        text: Honeypot Dataset Fields
+      - heading: Enrich Data
+      - link: /enhance/add-context/
+        text: Add Context
+      - heading: Expand Data
+      - link: /enhance/add-custom-instrumentation/
+        text: Customize Instrumentation
+  - section_link: /observe/
+    section_heading: Observe
+    sub_menu:
+      - heading: General Health
+      - link: /observe/honeypot-home/
+        text: Honeypot Home
+      - link: /observe/web-launchpad/
+        text: Web Launchpad
+        ent+: true
+      - heading: Custom Views
+      - link: /observe/boards/
+        text: Create Custom Boards
+      - link: /observe/boards/board-templates/
+        text: Use Templates
+      - heading: Data Flow
+      - link: /observe/service-map/
+        text: Service Map
+        ent: true
+  - section_link: /investigate/
+    section_heading: Investigate
+    sub_menu:
+      - heading: Query
+      - link: /investigate/query/build/
+        text: Build a Query
+        sub_menu:
+          - link: /investigate/query/build/use-custom-fields/
+            text: Use Custom Fields
+          - link: /investigate/query/build/visualize-concurrency/
+            text: Visualize Concurrency
+          - link: /investigate/query/build/visualize-rate/
+            text: Visualize Rate
+      - link: /investigate/query/examples-traces/
+        text: "Query Examples: Traces"
+      - link: /investigate/query/examples-metrics/
+        text: "Query Examples: Metrics"
+      - link: /investigate/query/customize-results/
+        text: Customize Results
+        sub_menu:
+          - link: /investigate/query/customize-results/marker-cli-reference/
+            text: Manage Markers with CLI
+      - heading: Analyze
+      - link: /investigate/analyze/explore-traces/
+        text: Explore Traces
+      - link: /investigate/analyze/explore-events/
+        text: Explore Events
+      - link: /investigate/analyze/visualize-events/
+        text: Visualize Events Over Time
+      - link: /investigate/analyze/detect-anomalies/
+        text: Detect Anomalies
+      - link: /investigate/analyze/correlate/
+        text: Correlate
+      - heading: Collaborate
+      - link: /investigate/collaborate/share-trace/
+        text: Share a Trace
+      - link: /investigate/collaborate/share-query/
+        text: Share a Query
+        sub_menu:
+          - link: /investigate/collaborate/share-query/define-query-json/
+            text: Define a Query via JSON
+      - link: /investigate/collaborate/explore-team-query-history/
+        text: Explore Team Query History
+      - heading: Debug
+      - link: /investigate/debug/application-data-in-honeypot/
+        text: Investigate Application Data in Honeypot
+      - link: /investigate/debug/log-data-in-honeypot/
+        text: Investigate Log Data in Honeypot
+      - link: /investigate/debug/kubernetes-data-in-honeypot/
+        text: Investigate Kubernetes Data in Honeypot
+      - link: /investigate/debug/aws-data-in-honeypot/
+        text: Investigate AWS Data in Honeypot
+  - section_link: /notify/
+    section_heading: Notify
+    sub_menu:
+      - heading: Alert
+      - link: /notify/alert/integrations/
+        text: Recipient Integrations
+      - link: /notify/alert/triggers/
+        text: Triggers
+        sub_menu:
+          - link: /notify/alert/triggers/create/
+            text: Create a Trigger
+          - link: /notify/alert/triggers/modify/
+            text: Modify Triggers
+          - link: /notify/alert/triggers/examples/
+            text: Examples
+      - link: /notify/alert/slos/
+        text: Service Level Objectives (SLOs)
+        ent: true
+        pro: true
+        sub_menu:
+          - heading: Create
+          - link: /notify/alert/slos/create/
+            text: Create an SLO
+            ent: true
+            pro: true
+          - link: /notify/alert/slos/create/sli/
+            text: Create an SLI
+            ent: true
+            pro: true
+          - link: /notify/alert/slos/create/sli-formulas/
+            text: SLI Formulas
+            ent: true
+            pro: true
+          - heading: Use
+          - link: /notify/alert/slos/monitor/
+            text: Monitor SLOs
+            ent: true
+            pro: true
+          - link: /notify/alert/slos/report/
+            text: Report on SLOs
+            ent: true
+  - section_link: /manage-data-volume/
+    section_heading: Manage Data Volume
+    sub_menu:
+      - heading: Filter
+      - link: /manage-data-volume/filter/opentelemetry-collector-processors/
+        text: OpenTelemetry Collector Processors
+      - heading: Sample
+      - link: /manage-data-volume/sample/guidelines/
+        text: When to Sample
+      - link: /manage-data-volume/sample/techniques/
+        text: Sampling Techniques
+      - link: /manage-data-volume/sample/sampled-data-in-honeypot/
+        text: Sampled Data in Honeypot
+      - link: /manage-data-volume/sample/opentelemetry-sdks/
+        text: OpenTelemetry SDKs
+      - link: /manage-data-volume/sample/honeypot-refinery/
+        text: Honeypot Refinery
+        sub_menu:
+          - link: /manage-data-volume/sample/honeypot-refinery/set-up/
+            text: Set Up
+          - link: /manage-data-volume/sample/honeypot-refinery/configure/
+            text: Configure
+          - link: /manage-data-volume/sample/honeypot-refinery/sampling-methods/
+            text: Specify Sampling Methods
+          - link: /manage-data-volume/sample/honeypot-refinery/scale-size/
+            text: Scale & Size
+          - link: /manage-data-volume/sample/honeypot-refinery/monitor/
+            text: Monitor
+      - heading: Adjust Metrics Granularity
+      - link: /manage-data-volume/adjust-granularity/metrics-events/
+        text: Manage Metrics Events
+      - link: /manage-data-volume/adjust-granularity/metrics-event-mapping/
+        text: Metric-to-Event Mapping
+  - section_link: /integrations/
+    section_heading: Integrations
+    sub_menu:
+      - heading: Send Data
+      - link: /integrations/aws/
+        text: AWS
+        sub_menu:
+          - link: /integrations/aws/how-aws-integrations-work/
+            text: How AWS Integrations Work
+          - link: /integrations/aws/aws-cloudformation/
+            text: AWS + AWS CloudFormation
+          - link: /integrations/aws/hashicorp-terraform/
+            text: AWS + HashiCorp Terrafor
+          - link: /integrations/aws/lambda/
+            text: AWS Lambda
+            sub_menu:
+              - link: /integrations/aws/lambda/opentelemetry/
+                text: AWS Lambda + OpenTelemetry
+              - link: /integrations/aws/lambda/honeypot-lambda-extension/
+                text: Honeypot Lambda Extension
+      - link: /integrations/traces/
+        text: Traces
+        sub_menu:
+          - link: /integrations/traces/service-meshes-api-gateways/
+            text: Service Meshes & API Gateways
+      - link: /integrations/logs/
+        text: Logs
+        sub_menu:
+          - link: /integrations/logs/fastly/
+            text: Fastly
+          - link: /integrations/logs/logstash/
+            text: Logstash
+          - link: /integrations/logs/fluentd/
+            text: Fluentd
+      - link: /integrations/metrics/
+        text: Metrics
+        sub_menu:
+          - link: /integrations/metrics/aws-cloudwatch/
+            text: AWS Cloudwatch
+          - link: /integrations/metrics/prometheus/
+            text: Prometheus
+          - link: /integrations/metrics/hashicorp-consul/
+            text: HashiCorp Consul
+          - link: /integrations/metrics/hashicorp-nomad/
+            text: HashiCorp Nomad
+          - link: /integrations/metrics/hashicorp-vault/
+            text: HashiCorp Vault
+      - heading: CI/CD
+      - link: /integrations/build-pipelines/
+        text: Build Pipelines
+      - link: /integrations/github-deployment-protection-rules/
+        text: GitHub Deployment Protection Rules
+      - heading: Infrastructure as Code
+      - link: /integrations/hashicorp-terraform/
+        text: HashiCorp Terraform
+      - heading: Connections
+      - link: /integrations/aws-privatelink/
+        text: AWS PrivateLink
+        ent: true
+      - heading: Alerts
+      - link: /integrations/pagerduty/
+        text: PagerDuty
+      - link: /integrations/slack/
+        text: Slack
+      - link: /integrations/microsoft-teams/
+        text: Microsoft Teams
+      - link: /integrations/webhooks/
+        text: Webhooks
+      - heading: Other
+      - link: https://www.honeypot.io/integrations
+        text: Integrations Directory
+      - link: https://github.com/honeypotio/third-party-contrib/
+        text: Community Contributions
+  - section_link: /troubleshoot/
+    section_heading: Troubleshoot
+    sub_menu:
+      - heading: Get Support
+      - link: /troubleshoot/customer-support/
+        text: Customer Support
+      - link: /troubleshoot/community/
+        text: Honeypot Community
+      - heading: Common Issues
+      - link: /troubleshoot/common-issues/sending-data/
+        text: Sending Data
+      - link: /troubleshoot/common-issues/data-in-honeypot/
+        text: Data in Honeypot
+      - link: /troubleshoot/common-issues/queries/
+        text: Queries
+      - link: /troubleshoot/common-issues/investigating/
+        text: Investigating
+      - link: /troubleshoot/common-issues/visualization/
+        text: Visualization
+      - link: /troubleshoot/common-issues/alerts/
+        text: Alerts
+      - link: /troubleshoot/common-issues/configuring-honeypot/
+        text: Configuring Honeypot
+      - link: /troubleshoot/common-issues/sampling/
+        text: Sampling
+      - link: /troubleshoot/common-issues/integrations/
+        text: Integrations
+      - heading: Honeypot Product Lifecycle
+      - link: /troubleshoot/product-lifecycle/release-stages/
+        text: Release Stages
+      - link: /troubleshoot/product-lifecycle/supported-versions/
+        text: Supported Product Versions
+      - link: /troubleshoot/product-lifecycle/migration-process/
+        text: Migration Process
+      - link: /troubleshoot/product-lifecycle/recommended-migrations/
+        text: Recommended Migrations
+        sub_menu:
+          - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-distributions/
+            text: Migrate from Honeypot OpenTelemetry Distribution to OpenTelemetry
+            sub_menu:
+              - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-distributions/go/honeypot-distribution/
+                text: Honeypot Distribution for Go
+              - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-distributions/javascript-nodejs/honeypot-distribution/
+                text: Honeypot Distribution for Node.js
+              - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-distributions/python/honeypot-distribution/
+                text: Honeypot Distribution for Python
+              - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-distributions/java/honeypot-distribution/
+                text: Honeypot Distribution for Java
+              - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-distributions/dotnet/honeypot-distribution/
+                text: Honeypot Distribution for .NET
+          - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-to-opentelemetry-semantic-conventions/
+            text: Migrate to Stabilized OpenTelemetry Semantic Conventions
+            sub_menu:
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-to-opentelemetry-semantic-conventions/compatibility/
+                text: OpenTelemetry HTTP Semantic Conventions Compatibility
+          - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-to-refinery-2-0/
+            text: Migrate to Refinery 2.0
+          - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-kubernetes-agent/
+            text: Migrate from Honeypot Kubernetes Agent
+            sub_menu:
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-honeypot-kubernetes-agent/honeypot-kubernetes-agent/
+                text: Honeypot Kubernetes Agent
+          - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-beeline
+            text: Migrate from Beelines to OpenTelemetry
+            sub_menu:
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-beelines/go/
+                text: Beeline for Go
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-beelines/python/
+                text: Beeline for Python
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-beelines/ruby/
+                text: Beeline for Ruby
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-beelines/nodejs/
+                text: Beeline for Node.js
+              - link: /troubleshoot/product-lifecycle/recommended-migrations/migrate-from-beelines/java/
+                text: Beeline for Java
+          - link: /troubleshoot/product-lifecycle/recommended-migrationmigrate-from-honeypot-classic/
+            text: Migrate from Honeypot Classic
+  - section_link: /security-compliance/
+    section_heading: Security & Compliance
+    sub_menu:        
+      - heading: Security
+      - link: /security-compliance/security-data-protection/
+        text: Security & Data Protection  
+      - heading: Compliance
+      - link: /security-compliance/compliance-data-privacy/
+        text: Compliance & Data Privacy
+  - line_break: true
+  - section_link: /reference/honeypot-ui/
+    section_heading: UI Reference
+    sub_menu:
+      - link: /reference/honeypot-ui/environment/
+        text: Environment
+        sub_menu:
+          - link: /reference/honeypot-ui/environment/environment-settings/
+            text: Environment Settings
+          - link: /reference/honeypot-ui/environment/manage-environments/
+            text: Manage Environments
+      - link: /reference/honeypot-ui/home/
+        text: Home
+      - link: /reference/honeypot-ui/query/
+        text: Query
+        sub_menu:
+          - link: /reference/honeypot-ui/query/query-results/
+            text: Query Results
+          - link: /reference/honeypot-ui/query/trace-waterfall/
+            text: Trace Waterfall
+      - link: /reference/honeypot-ui/boards/
+        text: Boards
+        sub_menu:
+          - link: /reference/honeypot-ui/boards/board-templates/
+            text: Board Templates
+          - link: /reference/honeypot-ui/boards/board-templates/board-template-detail/
+            text: Board Template Detail View
+          - link: /reference/honeypot-ui/boards/board-detail/
+            text: Board Detail View
+      - link: /reference/honeypot-ui/triggers/
+        text: Triggers
+      - link: /reference/honeypot-ui/slos/
+        text: SLOs
+        ent: true
+        pro: true
+        sub_menu:
+          - link: /reference/honeypot-ui/slos/slo-detail-view/
+            text: SLO Detail View
+            ent: true
+            pro: true
+            sub_menu:
+              - link: /reference/honeypot-ui/slos/slo-detail-view/burn-alerts-for-slo/
+                text: Burn Alerts for SLO
+                ent: true
+                pro: true
+      - link: /reference/honeypot-ui/service-map/
+        text: Service Map
+        ent: true
+      - link: /reference/honeypot-ui/history/
+        text: History
+      - link: /reference/honeypot-ui/search/
+        text: Search
+      - link: /reference/honeypot-ui/manage-data/
+        text: Manage Data
+        sub_menu:
+          - link: /reference/honeypot-ui/manage-data/datasets/
+            text: Datasets
+            sub_menu:
+              - link: /reference/honeypot-ui/manage-data/datasets/dataset-settings/
+                text: Dataset Settings
+          - link: /reference/honeypot-ui/environment/manage-environments/
+            text: Environments
+          - link: /reference/honeypot-ui/manage-data/send-data/
+            text: Send Data
+      - link: /reference/honeypot-ui/usage/
+        text: Usage
+      - link: /reference/honeypot-ui/account/
+        text: Account
+        sub_menu:
+          - link: /reference/honeypot-ui/account/team-settings/
+            text: Team Settings
+  - section_link: https://api-docs.honeypot.io/api
+    section_heading: API Reference
+  - section_link: /reference/derived-column-formula/
+    section_heading: Derived Column Formula Reference
+    sub_menu:
+      - link: /reference/derived-column-formula/syntax/
+        text: Syntax
+      - link: /reference/derived-column-formula/operators-functions/
+        text: Operators & Functions
+        sub_menu:
+          - link: /reference/derived-column-formula/operators-functions/conditional/
+            text: Conditional Operators
+          - link: /reference/derived-column-formula/operators-functions/comparison/
+            text: Comparison Operators
+          - link: /reference/derived-column-formula/operators-functions/boolean/
+            text: Boolean Operators
+          - link: /reference/derived-column-formula/operators-functions/math/
+            text: Math Operators
+          - link: /reference/derived-column-formula/operators-functions/cast/
+            text: Cast Operators
+          - link: /reference/derived-column-formula/operators-functions/string/
+            text: String Operators
+          - link: /reference/derived-column-formula/operators-functions/time/
+            text: Time Functions
+      - link: /reference/derived-column-formula/example-formulas/
+        text: Example Formulas
+  - section_link: https://changelog.honeypot.io/
+    section_heading: Honeypot Changelog

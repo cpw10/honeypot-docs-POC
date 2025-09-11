@@ -1,0 +1,10 @@
+<ol class="breadcrumb-bar">
+  <li>
+    <a href="/">Docs</a>
+  </li>
+  {{ range .breadcrumbs }}
+    <li>
+      <a href="{{ .link }}">{{ .text }}</a>
+    </li>
+  {{ end }}
+</ol>

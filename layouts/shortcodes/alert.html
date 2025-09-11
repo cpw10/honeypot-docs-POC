@@ -1,0 +1,27 @@
+{{ $type := .Get "type" }}
+{{ $title := .Get "title" }}
+
+{{ $icon := "info-circle" }}
+{{ if eq $type "tip" }}
+  {{ $icon = "lightbulb" }}
+{{ end }}
+{{ if eq $type "important" }}
+  {{ $icon = "important-circle" }}
+{{ end }}
+{{ if eq $type "example" }}
+  {{ $icon = "list-dashes" }}
+{{ end }}
+{{ if eq $type "warning" }}
+  {{ $icon = "warning-triangle" }}
+{{ end }}
+{{ if eq $type "see" }}
+  {{ $icon = "eye" }}
+{{ end }}
+<div class="details alert {{ $type }}">
+  <div class="details-summary alert-title">
+  <i class="icon {{ $icon }} fa-fw" aria-hidden="true"></i>{{ $title | title }}
+  </div>
+  <div class="details-content">
+  <div class="alert-content">{{ .Inner | markdownify }}</div>
+  </div>
+</div>

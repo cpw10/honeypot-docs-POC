@@ -1,0 +1,9 @@
+spec:
+  structures:
+  label: feedback
+  description: Widget to ask users to provide feedback on a page
+  icon: ""
+  tags: []
+blueprint:
+preview:
+_inputs:

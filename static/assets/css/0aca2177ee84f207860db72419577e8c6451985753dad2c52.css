@@ -1,0 +1,30 @@
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  src: url(/assets/fonts/064e65750ea3fe28a2c34bba3dda3225d3205fd1c7ca3477d.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  src: url(/assets/fonts/12746c5dca0da268b9d1b4adc70055ec82c665da7b5751235.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  src: url(/assets/fonts/9c23104c070616155b57072d8003c0bb3a34c00a79a1bbbd4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  src: url(/assets/fonts/706dfb5a9fc030247054105a15fa0a2ac3ff12715a7691d76.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(/assets/fonts/1d28311fea1141912f7a7bdedb8ebb7e3e9325d90f551cf37.ttf) format('truetype');
+}

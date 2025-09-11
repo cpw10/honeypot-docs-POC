@@ -1,0 +1,28 @@
+spec:
+  structures:
+    - content_blocks
+  label: Cards - Grid
+  description: Display cards in columns
+  icon: apps
+  tags: []
+blueprint:
+  items:
+    - link: /
+      title: Card title
+      description: Card description
+  card_style: plain-text
+  desktop_columns: 1
+preview:
+_inputs:
+  card_style:
+    options:
+      values:
+        - underlined
+        - plain-text
+  desktop_columns:
+    type: range
+    comment: How many columns the cards should be split into on larger screen sizes
+    options:
+      min: 1
+      max: 2
+      step: 1

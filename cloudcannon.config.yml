@@ -1,0 +1,339 @@
+timezone: Etc/UTC
+
+# Paths
+paths:
+  uploads: static/images
+  static: static
+
+# Collections
+collections_config:
+  pages:
+    path: content
+    icon: book_4
+    url: /[full_slug]/
+    disable_url: false
+    disable_add: false
+    disable_add_folder: false
+    disable_file_actions: false
+    schemas:
+      homepage:
+        path: .cloudcannon/schemas/homepage.md
+        reorder_inputs: true
+        hide_extra_inputs: false
+        remove_empty_inputs: false
+        remove_extra_inputs: false
+        name: Homepage
+        icon: add
+        _enabled_editors:
+          - visual
+          - content
+      index-page:
+        path: .cloudcannon/schemas/index-page.md
+        reorder_inputs: true
+        hide_extra_inputs: false
+        remove_empty_inputs: false
+        remove_extra_inputs: false
+        name: Index Page
+        icon: add
+        create:
+          path: '[relative_base_path]/_index.md'
+        new_preview_url: /
+        _enabled_editors:
+          - visual
+          - content
+      content-page:
+        path: .cloudcannon/schemas/content-page.md
+        reorder_inputs: true
+        hide_extra_inputs: false
+        remove_empty_inputs: false
+        remove_extra_inputs: false
+        name: Content Page
+        icon: add
+        create:
+          path: '[relative_base_path]/{title|slugify}.md'
+        new_preview_url: _index.md
+        _enabled_editors:
+          - content
+          - visual
+    add_options:
+      - name: Add Content Page
+        editor: content
+        schema: content-page
+      - name: Add Index Page
+        editor: visual
+        schema: index-page
+  data:
+    path: data
+    icon: settings_applications
+    disable_url: true
+    _enabled_editors:
+      - data
+    disable_add: true
+    disable_add_folder: true
+    disable_file_actions: true
+    
+_editables:
+  content:
+    allow_custom_markup: false
+    remove_custom_markup: false
+    blockquote: true
+    bold: true
+    bulletedlist: true
+    code: true
+    horizontalrule: true
+    image: true
+    image_size_attributes: true
+    italic: true
+    numberedlist: true
+    snippet: true
+    strike: true
+    subscript: true
+    superscript: true
+    table: false
+    underline: true
+
+# Global inputs
+_inputs:
+  breadcrumbs:
+    type: array
+    comment: The first crumb (docs) is included by default
+    cascade: true
+    options:
+      structures: _structures.breadcrumb
+  page_description:
+    type: textarea
+    cascade: true
+  open_graph_type:
+    type: select
+    options:
+      allow_empty: true
+      values:
+        - website
+        - article
+    cascade: true
+  text_color:
+    type: select
+    options:
+      allow_empty: true
+      values:
+        - red
+        - blue
+        - purple
+        - black
+        - white
+    cascade: true
+  seo:
+    type: auto
+    options:
+      preview:
+        text:
+          - Search engine optimization
+        subtext:
+          - key: page_description
+          - Update SEO values for the page
+        icon: query_stats
+    cascade: true
+
+# Targeted file config
+file_config:
+  - glob: /content/_index.md
+    _inputs:
+      $.type:
+        type: text
+        hidden: true
+        cascade: false
+    _structures:
+    _select_data:
+  - glob: /data/sidebar.yml
+    _inputs:
+      sections:
+        type: array
+        options:
+          structures: _structures.sidebar_section
+
+# Structures
+_structures:
+  content_blocks:
+    style: modal
+  sidebar_section:
+    values:
+      - id: section
+        label: Section
+        icon: link
+        value:
+          section_heading:
+          section_link:
+          sub_menu:
+        _inputs:
+          sub_menu:
+            type: array
+            options:
+              structures: _structures.sub_menu
+      - id: break
+        label: Line Break
+        icon: horizontal_rule
+        value:
+          line_break: true
+        _inputs:
+          line_break:
+            type: checkbox
+            disabled: true
+  sub_menu:
+    values:
+      - label: Heading
+        icon: title
+        preview:
+          icon: title
+        value:
+          heading:
+      - label: Link
+        icon: link
+        preview:
+          icon: link
+        value:
+          text:
+          link:
+          sub_menu:
+  breadcrumb:
+    values:
+      - value:
+          link:
+          text:
+        preview:
+          icon: multiple_stop
+          text:
+            - key: text
+          subtext:
+            - key: link
+
+# Snippets
+_snippets:
+  link:
+    template: hugo_shortcode_named_args
+    inline: true
+    picker_preview:
+      gallery:
+        image: /component-library/components/link/link.preview.webp
+    preview:
+      text: Link
+      icon: link
+      metadata:
+        - text: >-
+            Simple link (shows an external icon next to text if it is an
+            external link)
+          icon: info
+        - text:
+            - key: link
+          icon: link
+        - text:
+            - key: text
+          icon: title
+    definitions:
+      shortcode_name: link
+      named_args:
+        - editor_key: text
+          type: string
+        - editor_key: link
+          type: string
+  alert:
+    template: hugo_paired_shortcode_named_args
+    inline: false
+    picker_preview:
+      gallery:
+        image: /component-library/components/alert/alert.preview.webp
+    preview:
+      text: Alert
+      subtext: Display an alert with various state options
+      metadata:
+        - text:
+            - key: type
+          icon: toggle_on
+        - text:
+            - key: text
+          icon: article
+    definitions:
+      shortcode_name: alert
+      content_key: inner_text
+      named_args:
+        - editor_key: title
+          type: string
+        - editor_key: type
+          type: string
+    _inputs:
+      type:
+        type: select
+        options:
+          values:
+            - id: note
+              name: Note
+              icon: info
+            - id: tip
+              name: Tip
+              icon: lightbulb
+            - id: important
+              name: Important
+              icon: lightbulb
+            - id: example
+              name: Example
+              icon: list
+            - id: warning
+              name: Warning
+              icon: warning
+            - id: see
+              name: See
+              icon: visibility
+        cascade: true
+      heading:
+        type: text
+      inner_text:
+        type: markdown
+        options:
+          allow_resize: true
+          allow_custom_markup: false
+          remove_custom_markup: false
+          initial_height: 320
+          bold: true
+          italic: true
+          underline: true
+          image_size_attributes: true
+        cascade: true
+  heading:
+    template: hugo_shortcode_named_args
+    inline: false
+    picker_preview:
+      gallery:
+        image: /component-library/components/heading/heading.preview.webp
+    preview:
+      text: Heading
+      subtext: >-
+        The main title or heading with levels (H1 to H6) to show hierarchy and
+        structure for the page and sections.
+      icon: title
+      metadata:
+        - text:
+            - key: heading_text
+          icon: title
+    definitions:
+      shortcode_name: heading
+      named_args:
+        - editor_key: heading_text
+          type: string
+        - editor_key: level
+          type: string
+    _inputs:
+      heading:
+        type: auto
+        comment: The text to display on the heading
+        cascade: true
+      level:
+        type: select
+        options:
+          allow_empty: true
+          values:
+            - h2
+            - h3
+            - h4
+            - h5
+            - h6
+        comment: The level of the heading to display.
+        cascade: true

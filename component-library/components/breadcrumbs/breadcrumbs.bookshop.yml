@@ -1,0 +1,12 @@
+spec:
+  structures:
+  label: breadcrumbs
+  description: Display the page breadcrumbs
+  icon: ""
+  tags: []
+blueprint:
+  breadcrumbs:
+    - link:
+      text:
+preview:
+_inputs:

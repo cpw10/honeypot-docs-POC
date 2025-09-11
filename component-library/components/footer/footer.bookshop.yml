@@ -1,0 +1,13 @@
+spec:
+  structures:
+  label: footer
+  description: ""
+  icon: ""
+  tags: []
+blueprint:
+  terms_of_service_link:
+  copyright_start_year:
+  copyright_name: Hound Technology, Inc
+  privacy_policy_link:
+preview:
+_inputs:

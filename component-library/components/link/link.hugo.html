@@ -1,0 +1,6 @@
+<a href="{{ .link }}" {{ if or (strings.HasPrefix .link "mailto") (and (strings.HasPrefix .link "http") (not (strings.HasPrefix .link "/"))) }}target="_blank" class="external"{{ end }}>
+    {{ .text }}
+    {{ if or (strings.HasPrefix .link "mailto") (and (strings.HasPrefix .link "http") (not (strings.HasPrefix .link "/"))) }}
+        <img src="/icons/external-link.svg" alt="external-link">
+    {{ end }}
+</a>

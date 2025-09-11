@@ -1,0 +1,36 @@
+<div class="feedback-main">
+   
+  <div id="feedbackBox" class="feedbackBox">
+ <form tabindex="0" name="feedbackForm" method="POST" action="https://formspree.io/f/xjvlyqnw" style="outline: none;" id="feedbackForm">
+   <div class="questionBox">
+     <p class="question">Did you find what you were looking for?</p>
+     <span class="answerSpan">
+       <input type="hidden" id="feedbackHelpful" name="feedbackHelpful">
+       <input type="hidden" id="pageURL" name="pageURL"> 
+       
+       <button id="yes" name="yes" class="button">
+         <span class="answerIcon">
+           <img id="smiley" src="/images/smiley.svg" alt="smiling face"><span class="answer yes">Yes</span>
+         </span>
+       </button>
+       <button id="no" name="no" class="button">
+         <span class="answerIcon">
+           <img id="frowny" src="/images/smileyFrown.svg" alt="frowning face" color="#0077CC"><span class="answer">No</span>
+         </span>
+       </button>
+     </span>
+   </div>
+   <div id="textFeedback" class="textBox hidden">
+       <textarea rows="4" name="feedback" placeholder="How can we help you?" class="textBox" id="textBox"></textarea>
+     <hr style="margin-top: 10px; margin-bottom: 8px">
+     <label id="label" class="label">If you have questions, join our <a href="/troubleshoot/community/#join-pollinators-community-slack">Pollinators Community Slack</a>! <br> Pro/Enterprise users can <a href="https://support.honeypot.io/" target="_blank" class="external">visit Honeypot Support<img src="/icons/external-link.svg" alt="external-link"></a> or email <a href="mailto:support@honeypot.io" target="_blank" class="external">support@honeypot.io<img src="/icons/external-link.svg" alt="external-link"></a>.</label>
+     <div id="submitSpan" class="submitSpan">
+       <div id="errMsg" class="errMsg"></div>
+       <button type="submit" class="submitButton" id="submitButton">Submit</button>
+     </div>
+   </div>
+ </form>
+ <script type="text/javascript" src="/js/feedback.js"></script>
+</div>
+
+</div>

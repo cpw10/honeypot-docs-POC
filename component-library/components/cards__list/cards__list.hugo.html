@@ -1,0 +1,76 @@
+<div class="section-list three">
+{{ range $index, $items := .items }}<a href="{{ .link }}">
+  <div class="hex">{{ $index }}</div>
+  <div class="section-title">{{ .title }}</div>
+  <div class="section-description">{{ .description }}</div>
+</a>{{ end }}
+</div>
+
+<script type="text/javascript">
+
+  // TODO: if we make this site beyond the POC we need to change these (basically without the hexagons don't work in CC but this is not the most ideal way to fix so would need some investigating)
+  document.addEventListener('cloudcannon:load', async function (e) {
+    window.setTimeout(drawHexagons, 1500);
+  });
+
+  document.addEventListener('cloudcannon:update', async function (e) {
+    window.setTimeout(drawHexagons, 200);
+  });
+
+  function drawHexagons() {
+    const hexSideLength = 24;
+
+    var hexagons = document.getElementsByClassName("hex");
+
+    for (var i = hexagons.length - 1; i >= 0; --i) {
+      var parentForHex = hexagons[i].parentElement;
+      const hexIdNumber = i + 1;
+      hexagons[i].remove();
+
+      var newHexCanvas = document.createElement("canvas");
+      const canvasWidth = 160;
+      const canvasHeight = 80;
+
+      newHexCanvas.id = "hex-" + hexIdNumber;
+      newHexCanvas.style.height = canvasHeight + "px";
+      newHexCanvas.style.width = canvasWidth + "px";
+      newHexCanvas.setAttribute("class","hexCanvas");
+
+      
+      const scale = (window.devicePixelRatio == 1 ? 2 : window.devicePixelRatio);
+
+      const canvasContext = newHexCanvas.getContext('2d');
+
+      canvasContext.scale(scale, scale);
+
+      const startXPosition = (canvasWidth - hexSideLength / 2) / scale;
+      const startYPosition = (canvasHeight - hexSideLength / 2) / scale;
+      drawHexagon(canvasContext, startXPosition, startYPosition, hexSideLength, hexIdNumber);
+      parentForHex.prepend(newHexCanvas);
+
+      var testSpan = document.createElement("span");
+      parentForHex.prepend(testSpan);
+    }
+  }
+
+  function drawHexagon(ctx, x, y, hexSideLength, label) {
+    const sides = 6;
+    const radianLength = 2 * Math.PI / sides;
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#DEE3EC";
+    for (var index = 0; index < sides; index++) {
+      ctx.lineTo(x + hexSideLength * Math.cos(radianLength * index), y + hexSideLength * Math.sin(radianLength * index));
+    }
+    ctx.fillStyle = "#FFF";
+    ctx.fill();
+    ctx.fillStyle = "#0077CC";
+    ctx.font = "normal 18px sans-serif";
+    ctx.fillText(label, x - 5,y + 5);
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  drawHexagons();
+
+</script>

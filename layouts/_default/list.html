@@ -1,0 +1,29 @@
+{{ define "main" }} 
+    <div class="docs-content">
+        {{ partial "bookshop_bindings" `(dict "breadcrumbs" .Params.breadcrumbs)` }}
+        {{ partial "bookshop" (slice "breadcrumbs" (dict "breadcrumbs" .Params.breadcrumbs)) }} 
+        
+        {{ partial "bookshop_bindings" `(dict "heading_text" .Params.title "level" "h1")` }}
+        {{ partial "bookshop" (slice "heading" (dict "heading_text" .Params.title "level" "h1")) }} 
+        
+        <div id="container-toggle-toc">
+            <button id="button-toggle-toc">
+                <img id="menu-icon-toc" src="/icons/menu.svg" alt="open table of contents">
+                Table of Contents
+            </button>
+        </div>
+        
+        {{ if .Params.content_blocks }}
+            {{ partial "bookshop_bindings" `.Params.content_blocks` }}
+            {{ partial "bookshop_partial" (slice "page" .Params.content_blocks) }} 
+        {{ end }}
+
+        {{ .Content }}
+    
+        {{ partial "bookshop_bindings" `.` }}
+        {{ partial "bookshop" (slice "feedback" .) }} 
+
+        {{ partial "bookshop_bindings" `(dict "_live_render" false)` }}
+        {{ partial "bookshop" (slice "footer" (dict "terms_of_service_link" site.Data.footer.terms_of_service_link "copyright_start_year" site.Data.footer.copyright_start_year "copyright_name" site.Data.footer.copyright_name "privacy_policy_link" site.Data.footer.privacy_policy_link)) }}
+    </div>
+{{ end }}

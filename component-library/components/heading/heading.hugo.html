@@ -1,0 +1,24 @@
+{{ if eq .level "h1" }}
+    <h1 class="page-title">{{ .heading_text }}</h1>
+{{ else if eq .level "h2" }}
+    <h2 id='{{ replace (.heading_text | lower) " " "-" }}'>{{ .heading_text }}
+        <a class="headline-hash" arialabel="Anchor" href='#{{ replace (.heading_text | lower) " " "-" }}'><img class="full-logo" src="/icons/Link.svg" alt="external-link" width="16px" height="16px"></a>
+    </h2>
+    {{ page.Store.Add "h2s" .heading_text }}
+{{ else if eq .level "h3" }}
+    <h3 id='{{ replace (.heading_text | lower) " " "-" }}'>{{ .heading_text }}
+        <a class="headline-hash" arialabel="Anchor" href='#{{ replace (.heading_text | lower) " " "-" }}'><img class="full-logo" src="/icons/Link.svg" alt="external-link" width="16px" height="16px"></a>
+    </h3>
+{{ else if eq .level "h4" }}
+    <h4 id='{{ replace (.heading_text | lower) " " "-" }}'>{{ .heading_text }}
+        <a class="headline-hash" arialabel="Anchor" href='#{{ replace (.heading_text | lower) " " "-" }}'><img class="full-logo" src="/icons/Link.svg" alt="external-link" width="16px" height="16px"></a>
+    </h4>
+{{ else if eq .level "h5" }}
+    <h5 id='{{ replace (.heading_text | lower) " " "-" }}'>{{ .heading_text }}
+        <a class="headline-hash" arialabel="Anchor" href='#{{ replace (.heading_text | lower) " " "-" }}'><img class="full-logo" src="/icons/Link.svg" alt="external-link" width="16px" height="16px"></a>
+    </h5>
+{{ else if eq .level "h6" }}
+    <h6 id='{{ replace (.heading_text | lower) " " "-" }}'>{{ .heading_text }}
+        <a class="headline-hash" arialabel="Anchor" href='#{{ replace (.heading_text | lower) " " "-" }}'><img class="full-logo" src="/icons/Link.svg" alt="external-link" width="16px" height="16px"></a>
+    </h6>
+{{ end }}
